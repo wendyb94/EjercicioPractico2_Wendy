@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{layout :: layout}">
+<body>
+  <section>
+    <h2>Editar Rol</h2>
+    <form th:action="@{'/roles/' + ${rol.id} + '/edit'}" method="post">
+      <label>Nombre</label>
+      <input type="text" th:field="*{nombre}" th:value="${rol.nombre}" required>
+      <button type="submit">Actualizar</button>
+    </form>
+  </section>
+</body>
+</html>

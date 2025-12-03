@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+  <nav th:fragment="navbar(usuario)">
+    <ul>
+      <li><a th:href="@{/profile}">Perfil</a></li>
+
+      <!-- Opciones solo para ADMIN -->
+      <li th:if="${usuario != null and usuario.rol != null and usuario.rol.nombre == 'ADMIN'}">
+        <a th:href="@{/users}">Gestionar Usuarios</a>
+      </li>
+      <li th:if="${usuario != null and usuario.rol != null and usuario.rol.nombre == 'ADMIN'}">
+        <a th:href="@{/roles}">Gestionar Roles</a>
+      </li>
+
+      <!-- Opciones solo para PROFESOR -->
+      <li th:if="${usuario != null and usuario.rol != null and usuario.rol.nombre == 'PROFESOR'}">
+        <a th:href="@{/reports}">Reportes</a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

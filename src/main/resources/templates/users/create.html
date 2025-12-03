@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <h2>Crear Usuario</h2>
+  <form th:action="@{/users}" method="post" th:object="${user}">
+    <label>Nombre</label><input th:field="*{nombre}"/>
+    <label>Apellido</label><input th:field="*{apellido}"/>
+    <label>Email</label><input th:field="*{email}"/>
+    <label>Contraseña</label><input th:field="*{password}" type="password"/>
+    <label>Rol</label>
+    <select th:field="*{rol}">
+      <option th:each="r : ${roles}" th:value="${r}" th:text="${r.nombre}"></option>
+    </select>
+    <button type="submit">Guardar</button>
+  </form>
+</body>
+</html>

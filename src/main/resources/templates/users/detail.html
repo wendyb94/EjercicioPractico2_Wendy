@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <h2>Detalle Usuario</h2>
+  <p><strong>Nombre:</strong> <span th:text="${user.nombre}"></span></p>
+  <p><strong>Apellido:</strong> <span th:text="${user.apellido}"></span></p>
+  <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+  <p><strong>Rol:</strong> <span th:text="${user.rol.nombre}"></span></p>
+  <p><strong>Activo:</strong> <span th:text="${user.activo}"></span></p>
+  <p><strong>Fecha creación:</strong> <span th:text="${user.fechaCreacion}"></span></p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Rol</th>
+      <th>Activo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="u : ${users}">
+      <td th:text="${u.id}"></td>
+      <td th:text="${u.nombre} + ' ' + ${u.apellido}"></td>
+      <td th:text="${u.email}"></td>
+      <td th:text="${u.rol != null ? u.rol.nombre : 'Sin rol'}"></td>
+      <td th:text="${u.activo}"></td>
+      <td>
+        <a th:href="@{'/users/edit/' + ${u.id}}" class="btn">Editar</a>
+        <a th:href="@{'/users/delete/' + ${u.id}}" class="btn btn-danger"
+           onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+           Eliminar
+        </a>
+      </td>
+    </tr>
+  </tbody>
+</table>

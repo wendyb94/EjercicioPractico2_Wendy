@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Usuario</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+  <header th:replace="fragments/header :: header"></header>
+  <nav th:replace="fragments/navbar :: navbar(${usuario})"></nav>
+
+  <main class="container">
+    <h2>Editar Usuario</h2>
+    <form th:action="@{'/users/edit/' + ${usuario.id}}" th:object="${usuario}" method="post">
+      <label>Nombre:</label>
+      <input type="text" th:field="*{nombre}" />
+      <label>Apellido:</label>
+      <input type="text" th:field="*{apellido}" />
+      <label>Email:</label>
+      <input type="text" th:field="*{email}" />
+      <label>Rol:</label>
+      <select th:field="*{rol.id}">
+        <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option>
+      </select>
+      <label>Activo:</label>
+      <input type="checkbox" th:field="*{activo}" />
+      <button type="submit" class="btn">Guardar</button>
+    </form>
+  </main>
+
+  <footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

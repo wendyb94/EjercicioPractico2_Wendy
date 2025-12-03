@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reportes</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header}"></header>
+  <nav th:replace="~{fragments/navbar :: navbar(${usuario})}"></nav>
+
+  <main class="container">
+    <h2>Reportes del Sistema</h2>
+
+    <!-- Mensaje dinámico -->
+    <p th:text="${mensaje}">Aquí irán los reportes del profesor.</p>
+
+    <!-- Estadísticas rápidas -->
+    <section class="stats">
+      <h3>Estadísticas generales</h3>
+      <ul>
+        <li>Total de usuarios: <span th:text="${totalUsuarios}"></span></li>
+        <li>Usuarios activos: <span th:text="${usuariosActivos}"></span></li>
+        <li>Usuarios inactivos: <span th:text="${usuariosInactivos}"></span></li>
+        <li>Total de roles: <span th:text="${totalRoles}"></span></li>
+      </ul>
+    </section>
+
+    <!-- Tabla de usuarios por rol -->
+    <section>
+      <h3>Usuarios por Rol</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Rol</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="r : ${usuariosPorRol}">
+            <td th:text="${r.rol}"></td>
+            <td th:text="${r.cantidad}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

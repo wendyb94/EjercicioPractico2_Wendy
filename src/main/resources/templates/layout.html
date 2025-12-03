@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${title} ?: 'Plataforma Académica'">Plataforma Académica</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+  <header th:replace="fragments/header :: header"></header>
+  <nav th:replace="fragments/navbar :: navbar(${usuario})"></nav>
+
+  <main class="container">
+    <div th:replace="~{::body}"></div>
+  </main>
+
+  <footer th:replace="fragments/footer :: footer"></footer>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
